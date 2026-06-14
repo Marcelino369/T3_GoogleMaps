@@ -18,7 +18,7 @@ public class AccessLog {
                 java.util.Locale.getDefault(),
                 "Acceso: %s - %s hrs",
                 this.access_date.toString(),
-                this.access_time.toString().substring(0, 5)
+                this.access_time.toString().substring(0, 8)
         );
     }
 
