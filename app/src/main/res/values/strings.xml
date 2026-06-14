@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">T3_GoogleMaps</string>
+    <string name="Headline">Inicio de Sesión</string>
+    <string name="Subheadline">Ingresa tus credenciales para acceder al sistema</string>
+    <string name="email">Correo</string>
+    <string name="password">Contraseña</string>
+    <string name="login">Ingresar</string>
+    <string name="sub_banner">¿Todavía no tienes una cuenta?, Regístrate</string>
+</resources>
