@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextPaint;
+import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
 import android.view.View;
 import android.widget.Button;
@@ -26,8 +27,7 @@ import com.dam.t3_googlemaps.dao.UserDao;
 import com.dam.t3_googlemaps.model.Role;
 import com.dam.t3_googlemaps.model.Status;
 import com.dam.t3_googlemaps.model.User;
-import com.dam.t3_googlemaps.ui.AdminHomeActivity;
-import com.dam.t3_googlemaps.ui.EmployeeHomeActivity;
+import com.dam.t3_googlemaps.ui.HomeActivity;
 import com.dam.t3_googlemaps.ui.RegisterActivity;
 
 public class MainActivity extends AppCompatActivity {
@@ -50,6 +50,15 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        SharedPreferences preferences = getSharedPreferences("SessionApp", MODE_PRIVATE);
+        String savedUID = preferences.getString("current_UID", "");
+
+        if (!savedUID.isEmpty()){
+            Intent intent = new Intent(this, HomeActivity.class);
+            startActivity(intent);
+            finish();
+            return;
+        }
 
         etEmail = findViewById(R.id.et_email);
         etPassword = findViewById(R.id.et_password);
@@ -61,6 +70,7 @@ public class MainActivity extends AppCompatActivity {
                 getString(R.string.sub_banner), RegisterActivity.class, ",");
 
         spString.setText(spannableString);
+        spString.setMovementMethod(LinkMovementMethod.getInstance());
         log_in();
     }
 
@@ -85,16 +95,10 @@ public class MainActivity extends AppCompatActivity {
 
                 editor.apply();
 
-                Intent intent;
-
-                if (user.getRole() == Role.ADMIN){
-                    intent = new Intent(this, AdminHomeActivity.class);
-                }else {
-                    intent = new Intent(this, EmployeeHomeActivity.class);
-                }
+                Intent intent = new Intent(this, HomeActivity.class);;
                 startActivity(intent);
-
                 finish();
+
             }else {
                 Toast.makeText(MainActivity.this, "Email o contraseña incorrectos", Toast.LENGTH_SHORT).show();
             }

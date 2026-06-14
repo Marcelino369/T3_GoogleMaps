@@ -6,4 +6,16 @@
     <string name="password">Contraseña</string>
     <string name="login">Ingresar</string>
     <string name="sub_banner">¿Todavía no tienes una cuenta?, Regístrate</string>
+    <string name="register">Regístrate</string>
+    <string name="register_subheadline">Ingresa tus datos para crear una cuenta</string>
+    <string name="confirm_password">Confirmar Contraseña</string>
+    <string name="crear_cuenta">Crear cuenta</string>
+    <string name="nombre_completo">Nombre Completo</string>
+    <string name="goBack"><![CDATA[<]]></string>
+    <string name="username">Hola userName</string>
+    <string name="useremail">userEmail</string>
+    <string name="editar">Editar</string>
+    <string name="gestion_de_usuarios">Gestión de Usuarios</string>
+    <string name="users_subhedline">Gestiona y administra los usuarios registrados</string>
+    <string name="cerrar_sesion">Cerrar Sesión</string>
 </resources>
