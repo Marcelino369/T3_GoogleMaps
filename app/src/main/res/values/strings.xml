@@ -18,4 +18,5 @@
     <string name="gestion_de_usuarios">Gestión de Usuarios</string>
     <string name="users_subhedline">Gestiona y administra los usuarios registrados</string>
     <string name="cerrar_sesion">Cerrar Sesión</string>
+    <string name="historial_de_acceso">Historial de Acceso</string>
 </resources>

@@ -29,15 +29,15 @@
             android:name=".ui.HomeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
+        <activity
+            android:name=".ui.ListActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyDOcStNwJCquyJipOjRBfQySAnplvrwUYo" />
 
-        <activity
-            android:name=".ui.UsersActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>

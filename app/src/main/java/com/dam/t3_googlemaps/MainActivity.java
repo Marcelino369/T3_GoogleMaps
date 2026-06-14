@@ -23,16 +23,23 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.dam.t3_googlemaps.dao.AccessLogDao;
 import com.dam.t3_googlemaps.dao.UserDao;
+import com.dam.t3_googlemaps.model.AccessLog;
 import com.dam.t3_googlemaps.model.Role;
 import com.dam.t3_googlemaps.model.Status;
 import com.dam.t3_googlemaps.model.User;
 import com.dam.t3_googlemaps.ui.HomeActivity;
 import com.dam.t3_googlemaps.ui.RegisterActivity;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.UUID;
+
 public class MainActivity extends AppCompatActivity {
 
     private UserDao userDao;
+    private AccessLogDao accessLogDao;
 
     EditText etEmail, etPassword;
     Button btnLogin;
@@ -41,6 +48,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         userDao = new UserDao(this);
+        accessLogDao = new AccessLogDao(this);
 
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
@@ -51,9 +59,20 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
         SharedPreferences preferences = getSharedPreferences("SessionApp", MODE_PRIVATE);
+        String savedRole = preferences.getString("current_role", "");
         String savedUID = preferences.getString("current_UID", "");
 
         if (!savedUID.isEmpty()){
+            if (savedRole.equals("ADMIN")){
+                AccessLog newLog = new AccessLog(
+                        UUID.randomUUID().toString(),
+                        savedUID,
+                        LocalDate.now(),
+                        LocalTime.now()
+                );
+                accessLogDao.insertLog(newLog);
+            }
+
             Intent intent = new Intent(this, HomeActivity.class);
             startActivity(intent);
             finish();
@@ -94,6 +113,16 @@ public class MainActivity extends AppCompatActivity {
                 editor.putString("current_role", user.getRole().name());
 
                 editor.apply();
+
+                if (user.getRole() == Role.ADMIN){
+                    AccessLog newLog = new AccessLog(
+                            UUID.randomUUID().toString(),
+                            user.getUID(),
+                            LocalDate.now(),
+                            LocalTime.now()
+                    );
+                    accessLogDao.insertLog(newLog);
+                }
 
                 Intent intent = new Intent(this, HomeActivity.class);;
                 startActivity(intent);

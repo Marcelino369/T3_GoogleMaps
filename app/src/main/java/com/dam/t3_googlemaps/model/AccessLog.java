@@ -1,5 +1,7 @@
 package com.dam.t3_googlemaps.model;
 
+import androidx.annotation.NonNull;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -8,6 +10,17 @@ public class AccessLog {
     private final String user_uid;
     private final LocalDate access_date;
     private final LocalTime access_time;
+
+    @NonNull
+    @Override
+    public String toString() {
+        return String.format(
+                java.util.Locale.getDefault(),
+                "Acceso: %s - %s hrs",
+                this.access_date.toString(),
+                this.access_time.toString().substring(0, 5)
+        );
+    }
 
     public AccessLog(String uid, String user_uid, LocalDate access_date, LocalTime access_time) {
         this.uid = uid;

@@ -26,7 +26,7 @@ public class HomeActivity extends AppCompatActivity {
 
     private UserDao userDao;
     TextView tvUserName, tvUserEmail;
-    Button btnEditar, btnUserManagement, btnLogOut;
+    Button btnEditar, btnUserManagement, btnLogOut, btnAccesLogs;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,6 +44,7 @@ public class HomeActivity extends AppCompatActivity {
         btnEditar = findViewById(R.id.btn_editar);
         btnUserManagement = findViewById(R.id.btn_user_management);
         btnLogOut = findViewById(R.id.btn_logout);
+        btnAccesLogs = findViewById(R.id.btn_access_logs);
 
         tvUserName = findViewById(R.id.tv_userName);
         tvUserEmail = findViewById(R.id.tv_userEmail);
@@ -53,13 +54,15 @@ public class HomeActivity extends AppCompatActivity {
         String currentUID = preferences.getString("current_UID", "");
 
         getUser(currentUID);
-        buttonFunctions();
+        buttonUserFunctions();
 
         if (currentRole.equals("ADMIN")) {
             btnUserManagement.setVisibility(View.VISIBLE);
-            userManagement();
+            btnAccesLogs.setVisibility(View.VISIBLE);
+            buttonAdminFunctions();
         }else {
             btnUserManagement.setVisibility(View.GONE);
+            btnAccesLogs.setVisibility(View.GONE);
         }
     }
 
@@ -70,7 +73,7 @@ public class HomeActivity extends AppCompatActivity {
         tvUserEmail.setText(String.format(Locale.getDefault(), "%s", user.getEmail()));
     }
 
-    public void buttonFunctions(){
+    public void buttonUserFunctions(){
         btnEditar.setOnClickListener(v -> {
             Intent intent = new Intent(HomeActivity.this, RegisterActivity.class);
             intent.putExtra("edit_mode", true);
@@ -100,9 +103,16 @@ public class HomeActivity extends AppCompatActivity {
         });
     }
 
-    public void userManagement(){
+    public void buttonAdminFunctions(){
         btnUserManagement.setOnClickListener(v -> {
-            Intent intent = new Intent(this, UsersActivity.class);
+            Intent intent = new Intent(this, ListActivity.class);
+            intent.putExtra("list_type", "USERS");
+            startActivity(intent);
+        });
+
+        btnAccesLogs.setOnClickListener(v -> {
+            Intent intent = new Intent(this, ListActivity.class);
+            intent.putExtra("list_type", "LOGS");
             startActivity(intent);
         });
     }

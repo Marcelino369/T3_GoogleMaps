@@ -107,6 +107,23 @@
         app:layout_constraintEnd_toEndOf="parent"
 
         app:layout_constraintTop_toBottomOf="@+id/map"
+        app:layout_constraintBottom_toTopOf="@+id/btn_access_logs"
+        />
+
+    <Button
+        android:id="@+id/btn_access_logs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/historial_de_acceso"
+
+        android:layout_marginHorizontal="16dp"
+
+        android:visibility="gone"
+
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+
+        app:layout_constraintTop_toBottomOf="@+id/btn_user_management"
         app:layout_constraintBottom_toTopOf="@+id/btn_logout"
         />
 
@@ -121,7 +138,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
 
-        app:layout_constraintTop_toBottomOf="@+id/btn_user_management"
+        app:layout_constraintTop_toBottomOf="@+id/btn_access_logs"
         app:layout_constraintBottom_toBottomOf="parent"
         />
 
